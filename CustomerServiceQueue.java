@@ -1,0 +1,18 @@
+import java.util.*;
+
+public class CustomerServiceQueue {
+    public static void main(String[] args) {
+        Queue<String> queue = new LinkedList<>();
+        Scanner sc = new Scanner(System.in);
+        while (true) {
+            System.out.print("Command (ARRIVE <name>/SERVE/SHOW/EXIT): ");
+            String cmd = sc.next();
+            if (cmd.equalsIgnoreCase("ARRIVE")) queue.add(sc.next());
+            else if (cmd.equalsIgnoreCase("SERVE")) {
+                if (queue.isEmpty()) System.out.println("No customers!");
+                else System.out.println("Serving " + queue.poll());
+            } else if (cmd.equalsIgnoreCase("SHOW")) System.out.println("Waiting: " + queue);
+            else if (cmd.equalsIgnoreCase("EXIT")) break;
+        }
+    }
+}
